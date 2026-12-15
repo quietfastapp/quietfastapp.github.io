@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>Quiet Fast · Intermittent Fasting Timer for iPhone</title>
+  <meta name="description" content="Track intermittent fasting on your iPhone with Quiet Fast. Choose a schedule, check your progress, and log each fast. No sign-up or ads.">
+  <meta property="og:title" content="Quiet Fast · Track Quietly">
+  <meta property="og:site_name" content="Quiet Fast">
+  <meta property="og:description" content="Time your fasts, add missed entries, and review your history on iPhone. No sign-up or ads.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quietfastapp.github.io/">
+  <link rel="canonical" href="https://quietfastapp.github.io/">
+  <link rel="alternate" hreflang="en" href="https://quietfastapp.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://duanshiapp.github.io/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="brand.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 9.5 5.6 7.2a8 8 0 1 1 0 9.6M4 4v5.5h5.5"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  </svg>
+  <a class="skip" href="#timer">Skip to the timer demo</a>
+  <header id="top" class="dark">
+    <div class="wrap navrow">
+      <a class="brand" aria-label="Quiet Fast home" href="#top"><img src="mark.svg" alt=""><span class="brand-name">Quiet Fast</span></a>
+      <nav aria-label="Main navigation" id="links">
+        <a href="#timer">Timer</a><a href="#plans">Plans</a><a href="#records">History</a><a href="#daily">Daily use</a><a href="#privacy">Privacy</a>
+      </nav>
+      <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="https://duanshiapp.github.io/">简体中文</a>
+      <a class="download" href="https://apps.apple.com/us/app/quiet-fast/id6808470535">Download <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Open navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero dark" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" lang="en">Quiet Fast</div>
+          <h1 id="headline">Track Quietly</h1>
+          <p>An intermittent fasting timer for iPhone.</p>
+          <div class="actions">
+            <a class="pill" href="#timer">Try the timer <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="jump" href="https://apps.apple.com/us/app/quiet-fast/id6808470535" aria-label="Download Quiet Fast on the App Store">App Store <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div class="instrument">
+          <button id="emblem" aria-label="Play the Quiet Fast logo animation" title="Play logo animation">
+            <svg class="blueprint" viewBox="-400 -400 800 800" aria-hidden="true" fill="none">
+              <defs>
+                <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                  <path d="M0 48V0H48" stroke="#fff" stroke-opacity=".18"/>
+                </pattern>
+                <path id="cross" d="M-7 0H7M0-7V7" stroke="white" stroke-width="1.5"/>
+                <linearGradient id="trail">
+                  <stop stop-color="white" stop-opacity="0"/>
+                  <stop offset="1" stop-color="white" stop-opacity=".88"/>
+                </linearGradient>
+                <radialGradient id="shine">
+                  <stop stop-color="white" stop-opacity=".3"/>
+                  <stop offset="1" stop-color="white" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="-600" y="-600" width="1200" height="1200" fill="url(#grid)"/>
+              <g stroke="white" stroke-opacity=".23">
+                <circle r="364"/><circle r="300"/><circle r="227" stroke-dasharray="2 5"/>
+                <path d="M0-600V600M-600 0H600M-192-480V480M192-480V480M-480-192H480M-480 192H480"/>
+                <path d="M-335-335 335 335M-335 335 335-335" stroke-dasharray="4 6" opacity=".65"/>
+              </g>
+              <g id="ticks" stroke="white"></g>
+              <circle id="glint" r="84" fill="url(#shine)"/>
+              <g id="sweep">
+                <g class="needle">
+                  <path d="M-150-259.808A300 300 0 0 1 0-300" stroke="url(#trail)" stroke-width="2"/>
+                  <path d="M0-215V-298" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <circle cy="-300" r="21" fill="url(#shine)"/>
+                  <circle cy="-300" r="5" fill="white"/>
+                </g>
+              </g>
+              <g class="indices" text-anchor="middle" fill="currentColor" dominant-baseline="central">
+                <text y="-328">00</text><text x="328">06</text>
+                <text y="328">12</text><text x="-328">18</text>
+              </g>
+              <g opacity=".85">
+                <use href="#cross" x="-192" y="-192"/><use href="#cross" x="192" y="-192"/>
+                <use href="#cross" x="192" y="192"/><use href="#cross" x="-192" y="192"/>
+              </g>
+            </svg>
+            <svg class="mark" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">
+              <circle cx="50" cy="50" r="45.5" fill="none" stroke="currentColor" stroke-width="9"/>
+              <path id="sector" d="M50 50 40.9258 83.86536A35.06 35.06 0 0 1 50 14.94Z"/>
+              <defs><clipPath id="inside"><path d="M50 50 40.9258 83.86536A35.06 35.06 0 0 1 50 14.94Z"/></clipPath></defs>
+              <circle id="fill" clip-path="url(#inside)" cx="19.44" cy="50" r="0"/>
+              <path id="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="motion" aria-label="Pause the second hand" title="Pause the second hand" hidden>
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+              <circle cx="16" cy="16" r="15.5" stroke="currentColor" stroke-opacity=".35" fill="none"/>
+              <path class="pause" d="M12 11h2.7v10H12zm5.3 0H20v10h-2.7z"/>
+              <path class="play" d="M13 10.5 22 16l-9 5.5Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="timer" aria-labelledby="timer-title">
+      <div class="wrap split">
+        <div class="copy">
+          <div class="eyebrow"><span>01</span>Timer</div>
+          <h2 id="timer-title">You decide<br>when to stop.</h2>
+          <p>The timer keeps running past your goal. End and save your fast to log the full duration.</p>
+          <div class="timeline" id="timeline">
+            <label for="elapsed">16:8 demo <strong id="sample-time"></strong></label>
+            <div class="ruler">
+              <input type="range" id="elapsed" min="0" max="58800" step="60" value="22740" aria-label="Adjust the elapsed time in the demo">
+            </div>
+            <div class="moments" role="group" aria-label="Jump to a time in the demo">
+              <button data-seconds="0"><b>7:00 PM</b> Start</button>
+              <button data-seconds="57600"><b>11:00 AM</b> Goal</button>
+              <button data-seconds="58800"><b>11:20 AM</b> Past goal</button>
+            </div>
+          </div>
+          <div id="result" hidden><p role="status"></p><a href="#records" class="jump">View this fast <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+        </div>
+        <div class="timer-demo">
+          <div class="clock">
+            <svg viewBox="0 0 320 320" fill="none" stroke-width="10" aria-hidden="true">
+              <circle cx="160" cy="160" r="154" stroke="#e9e9ea"/>
+              <circle id="progress" cx="160" cy="160" r="154" pathLength="100" transform="rotate(-90 160 160)" stroke-dasharray="39.48 101" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+            <span id="state">Fasting</span><strong id="readout">09:41:00</strong><span id="detail">Until Goal</span>
+          </div>
+          <div class="timer-actions">
+            <div class="modes" id="modes" role="group" aria-label="Timer mode">
+              <button id="count-down" aria-pressed="true">Countdown</button>
+              <button id="count-up" aria-pressed="false">Count Up</button>
+            </div>
+            <button class="pill" id="start" hidden>Start Fast</button>
+            <button class="pill" id="finish">End</button>
+            <button id="restart" aria-label="Reset demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg><span>Reset demo</span></button>
+          </div>
+        </div>
+      </div>
+      <dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="duration times save-note">
+        <h3 id="confirm-title">End this 16:8 fast?</h3>
+        <strong id="duration"></strong>
+        <div id="times"></div>
+        <p id="save-note"></p>
+        <div class="dialog-actions">
+          <button id="cancel" class="pill" autofocus>Back to Demo</button>
+          <button id="save" class="pill">End and Save</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="plans" aria-labelledby="plans-title">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <div class="eyebrow"><span>02</span>Plans</div>
+          <h2 id="plans-title">Set your own pace.</h2>
+          <p>Drag the dot to adjust your plan. The white arc shows your fasting window and the black arc shows your eating window.</p>
+          <div class="presets" role="group" aria-label="Daily fasting plans">
+            <button data-hours="12">12:12</button><button data-hours="14">14:10</button><button data-hours="16" aria-pressed="true">16:8</button><button data-hours="18">18:6</button>
+          </div>
+        </div>
+        <div class="plan-demo">
+          <div id="plan-dial" role="slider" tabindex="0" aria-label="Daily fasting goal in hours" aria-valuemin="12" aria-valuemax="23" aria-valuenow="16">
+            <svg viewBox="0 0 320 320" fill="none" aria-hidden="true">
+              <circle cx="160" cy="160" r="133" stroke="white" stroke-width="36"/>
+              <path id="eating" stroke="#111" stroke-width="36" stroke-linecap="round"/>
+              <g id="hour-marks" stroke="#111"></g>
+              <g id="handle">
+                <circle r="29" fill="transparent"/>
+                <circle class="knob" r="22" fill="white" stroke="#0002"/>
+              </g>
+            </svg>
+            <strong id="plan-name">16:8</strong>
+          </div>
+          <div class="adjust">
+            <button aria-label="Shorten the fast by one hour" id="less"><svg class="icon" aria-hidden="true"><use href="#minus"/></svg></button>
+            <span id="ratio"></span>
+            <button aria-label="Extend the fast by one hour" id="more"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="records" class="dark" aria-labelledby="records-title">
+      <div class="wrap split">
+        <div class="copy">
+          <div class="eyebrow"><span>03</span>History</div>
+          <h2 id="records-title">A record of<br>every fast.</h2>
+          <p>Forgot to start the timer? Add a fast later or edit a past entry. See your fasting hours by week, month, or year.</p>
+          <div class="tabs" role="group" aria-label="Explore sample records">
+            <button data-chart="duration" aria-pressed="true">Fasting time</button><button data-chart="distribution" aria-pressed="false">Activity</button><button data-chart="weight" aria-pressed="false">Weight trend</button>
+          </div>
+        </div>
+        <div class="chart" aria-label="Sample data" role="group">
+          <div class="chart-heading">
+            <div><span id="graph-label"></span><strong id="metric" aria-live="polite"></strong></div>
+            <div class="modes" id="periods" role="group" aria-label="Time range">
+              <button data-period="0" aria-pressed="true">Week</button><button data-period="1" aria-pressed="false">Month</button><button data-period="2" aria-pressed="false">Year</button>
+            </div>
+            <div id="legend" hidden><span>Goal Reached</span><span>Ended Early</span><span>No Fasts</span></div>
+          </div>
+          <div id="plot"></div>
+          <div class="chart-foot"><span>Sample data</span><span id="explore"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily" aria-labelledby="daily-title">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <div class="eyebrow"><span>04</span>Daily use</div>
+          <h2 id="daily-title">Your progress<br>at a glance.</h2>
+          <p id="device-copy" aria-live="polite">The medium widget shows when you started, when you’ll reach your goal, and how much time is left.</p>
+          <div class="tabs" role="group" aria-label="Choose an iPhone preview">
+            <button data-device="home" aria-pressed="true">Home Screen</button>
+            <button data-device="lock" aria-pressed="false">Lock Screen</button>
+            <button data-device="island" aria-pressed="false">Dynamic Island</button>
+            <button data-device="reminder" aria-pressed="false">Reminders</button>
+          </div>
+        </div>
+        <div class="devices" data-view="home" role="img" aria-label="Home Screen widget showing a 16:8 fast with 9 hours and 41 minutes to go.">
+          <div class="phone">
+            <div class="screen">
+              <svg class="wallpaper" viewBox="0 0 400 560" fill="none" aria-hidden="true"></svg>
+              <div class="statusbar">
+                <span>1:19</span>
+                <div class="island"><span><img src="mark.svg" alt="">Fasting</span><b>09:41:00</b></div>
+                <svg viewBox="0 0 75 16" fill="currentColor" aria-hidden="true">
+                  <path d="M0 13V9h3v4zm5 0V7h3v6zm5 0V5h3v8zm5 0V3h3v10z"/>
+                  <path d="M23 6Q32-2 41 6M26 9Q32 4 38 9M29 12Q32 9 35 12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <rect x="46" y="2" width="25" height="12" rx="4" fill="none" stroke="currentColor" opacity=".65"/>
+                  <rect x="48" y="4" width="20" height="8" rx="2"/><path d="M73 6q4 2 0 4z"/>
+                </svg>
+              </div>
+              <div class="home-view">
+                <div class="widget">
+                  <div class="mini-clock"><svg viewBox="0 0 128 128" fill="none" stroke-width="8"><circle cx="64" cy="64" r="60" stroke="#eee"/><circle cx="64" cy="64" r="60" stroke="#111" stroke-linecap="round" pathLength="100" stroke-dasharray="39.48 101" transform="rotate(-90 64 64)"/></svg>09:41:00</div>
+                  <dl><dt>Goal</dt><dd>16:8</dd><dt>Start</dt><dd>7:00 PM</dd><dt>Goal Time</dt><dd>11:00 AM</dd></dl>
+                </div>
+                Quiet Fast
+              </div>
+              <div class="lock-view">
+                <div class="lock-time">1:19</div>
+                <div class="live"><img src="mark.svg" alt=""><div>Fasting<b>09:41:00</b></div><div>Goal<b>16:8</b></div></div>
+              </div>
+              <div class="reminder-view">
+                <div class="lock-time">10:00</div>
+                <div class="notice">
+                  <img src="mark.svg" alt="">
+                  <div>
+                    <div class="notice-meta">Quiet Fast<span>now</span></div>
+                    <strong>1 Hour Until Fasting Goal</strong>
+                    <div>Expected to reach the goal at 11:00 AM.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap split">
+        <div class="copy">
+          <div class="eyebrow"><span>05</span>Privacy &amp; FAQ</div>
+          <h2 id="privacy-title">No sign-up.<br>No ads.</h2>
+          <p>By default, your records stay on your iPhone.</p>
+        </div>
+        <div class="questions">
+          <details open>
+            <summary>Where do my records sync?<svg class="icon" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+            <p>With Quiet Fast Pro, you can turn on iCloud sync for your fasting records. Weight entries stay on your device.</p>
+          </details>
+          <details>
+            <summary>What’s free?<svg class="icon" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+            <p>The free version includes the timer, daily goals of 12 to 16 hours, reminders, stats, weight tracking, widgets, and Live Activities. You can also add past fasts and import or restore fasting records.</p>
+          </details>
+          <details>
+            <summary>What’s included in Quiet Fast Pro?<svg class="icon" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+            <p>Pro adds daily goals of 17 to 23 hours, multi-day plans, and custom accent colors. You can also sync fasting records through iCloud and export them to a file. Choose a monthly or yearly subscription that renews automatically, or pay once for lifetime access.</p>
+          </details>
+          <details>
+            <summary>How do I move my records to a new iPhone?<svg class="icon" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+            <p>Import the fasting records you exported from your old iPhone. If you used iCloud sync, you can also sign in with the same Apple Account and turn on sync in Quiet Fast Pro. Neither method transfers weight entries.</p>
+          </details>
+          <details>
+            <summary>What should I know before fasting?<svg class="icon" aria-hidden="true"><use href="#plus"/><use href="#minus"/></svg></summary>
+            <p>Quiet Fast does not provide medical advice. Talk to a qualified healthcare professional before fasting if you’re a minor, are pregnant or breastfeeding, have a history of eating disorders, have a medical condition, or have questions about medication.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark closing" aria-label="Download Quiet Fast">
+      <div class="wrap">
+        <img class="final-mark" src="mark.svg" alt="">
+        <h2><span class="brand-name">Quiet Fast</span><span>Track Quietly</span></h2>
+        <a class="pill" href="https://apps.apple.com/us/app/quiet-fast/id6808470535">Download on the App Store <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="dark">
+    <div class="wrap footer-row">
+      <a href="#top" class="brand" aria-label="Quiet Fast, back to top"><img src="mark.svg" alt=""><span class="brand-name">Quiet Fast</span></a>
+      <a class="contact" href="mailto:yofeecai@gmail.com">yofeecai@gmail.com</a>
+      <div class="legal">
+        <a href="https://yofeecai.github.io/quietfast-privacy/support.html?lang=en">Support</a>
+        <a href="https://yofeecai.github.io/quietfast-privacy/?lang=en">Privacy Policy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+        <a class="language" lang="zh-Hans" hreflang="zh-Hans" href="https://duanshiapp.github.io/">简体中文</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
