@@ -185,11 +185,12 @@ body:has(dialog[open]) { overflow: hidden }
 /* 单日计划 */
 #plans { background: var(--soft) }
 #plan-dial { width: min(92%, 405px); border-radius: 50%; user-select: none; -webkit-user-select: none }
-#plan-dial svg { pointer-events: none }
+/* SVG 画布约束手势，只有圆点能命中，盘面其余区域仍可滚动。 */
+#plan-dial svg { pointer-events: none; touch-action: none }
 #hour-marks { opacity: .23 }
 #plan-dial.dragging { cursor: grabbing }
 #plan-name { font-size: 19cqw; font-weight: 600; letter-spacing: -.04em }
-#handle { pointer-events: all; cursor: grab; touch-action: none }
+#handle { pointer-events: all; cursor: grab }
 .knob { filter: drop-shadow(0 2px 3px #0002); transform-origin: center; transform-box: fill-box }
 .adjust { gap: 18px; margin-top: 21px; font-size: 15px; font-weight: 500 }
 .adjust button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid #c8c8ca; border-radius: 50% }
@@ -285,6 +286,7 @@ summary { display: flex; align-items: center; justify-content: space-between; ga
 summary::-webkit-details-marker { display: none }
 details[open] summary [href="#plus"], details:not([open]) summary [href="#minus"] { display: none }
 details p { padding-right: 22px; padding-bottom: 26px; color: var(--secondary); line-height: 1.9 }
+details p a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em }
 
 /* 下载与页脚 */
 .closing { padding: clamp(88px, 9vw, 154px) 0; text-align: center }
@@ -303,9 +305,22 @@ html:lang(en) h2 { line-height: 1.1; letter-spacing: -.04em }
 html:lang(en) .copy p { line-height: 1.6; text-wrap: pretty }
 html:lang(en) .moments button { padding: 8px 3px; line-height: 1.5 }
 html:lang(en) .moments b { display: block; margin: 0 }
+/* 依据列宽决定是否换行，避免选中数据后读数变短、图表移出原点按位置。 */
+html:lang(en) #legend { gap: 8px }
+html:lang(en) #legend span { gap: 4px }
+@container (max-width: 550px) {
+  html:lang(en) .chart-heading:has(#legend:not([hidden])) { display: grid; row-gap: 15px }
+}
+@container (max-width: 360px) {
+  html:lang(en) .chart-heading { display: grid }
+}
+html:lang(en) #daily .copy { container-type: inline-size }
 html:lang(en) #daily .tabs { gap: 12px; justify-content: space-between }
 html:lang(en) #daily .tabs button { flex: 1; text-wrap: balance; line-height: 1.3; padding-block: 6px }
 html:lang(en) #device-copy { min-height: 4.8em }
+@container (max-width: 320px) {
+  html:lang(en) #device-copy { min-height: 6.4em }
+}
 html:lang(en) .widget dl { width: 53%; gap: 2.25cqw 1cqw; font-size: 2.7cqw; white-space: nowrap }
 html:lang(en) .closing h2 { flex-wrap: wrap; gap: .2em .45em }
 html:lang(en) .closing h2 span { margin: 0 }
@@ -366,7 +381,7 @@ html:lang(en) .timer-actions { flex-wrap: wrap }
   @keyframes light-tick { from { opacity: 0 } 38% { opacity: 1; stroke-width: 3 } }
   .home-view, .lock-view, [data-view="island"] .island { animation: reveal .22s ease-out }
   #detail.over { animation: pulse 1.5s ease-in-out infinite alternate }
-  @keyframes pulse { from { opacity: .5 } to { opacity: .75 } }
+  @keyframes pulse { from { opacity: .6 } to { opacity: .75 } }
   .knob { transition: scale .15s ease }
   #plan-dial.dragging .knob { scale: 1.08 }
   @keyframes reveal { from { opacity: .2 } }

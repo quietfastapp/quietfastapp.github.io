@@ -55,8 +55,8 @@ matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false)
 // 点按时间节点后继续走秒。拖动时间尺时停在所选时刻，方便对比读数。
 const hour = 3600;
 const goal = 16 * hour;
-const lastMoment = goal + 20 * 60;
 const slider = $('#elapsed');
+const lastMoment = +slider.max;
 const dialog = $('#confirmation');
 let elapsed = +slider.value;
 let mode = 'preview';
@@ -105,9 +105,11 @@ function showClock() {
   $('#progress').style.opacity = elapsed ? 1 : 0;
   $('#detail').classList.toggle('over', done && !finished && !countUp);
   $('#sample-time').textContent = at(elapsed);
-  slider.max = Math.max(lastMoment, elapsed);
-  slider.value = elapsed;
-  slider.style.setProperty('--position', elapsed / slider.max * 100 + '%');
+  // 时间尺以整分钟为一格。走秒可以延长量程，回拖时保持量程不变。
+  const minute = elapsed - elapsed % 60;
+  if (minute > +slider.max) slider.max = minute;
+  slider.value = minute;
+  slider.style.setProperty('--position', minute / slider.max * 100 + '%');
   slider.setAttribute('aria-valuetext', durationLabel(elapsed) + t('，', ', ') + at(elapsed));
   for (const button of all('[data-seconds]')) button.setAttribute('aria-pressed', +button.dataset.seconds === checkpoint);
   $('#count-up').setAttribute('aria-pressed', countUp);
@@ -121,8 +123,9 @@ function showClock() {
   $('#timeline').hidden = finished;
   $('#result').hidden = !finished;
 }
-function jumpTo(seconds, nextMode) {
+function jumpTo(seconds, nextMode, rangeEnd = lastMoment) {
   clearInterval(clockInterval);
+  slider.max = rangeEnd;
   mode = nextMode;
   checkpoint = mode === 'running' ? seconds : null;
   elapsed = seconds;
@@ -140,7 +143,7 @@ $('#count-up').onclick = () => { countUp = true; showClock(); };
 for (const button of all('[data-seconds]')) {
   button.onclick = () => jumpTo(+button.dataset.seconds, 'running');
 }
-slider.oninput = () => jumpTo(+slider.value, +slider.value ? 'preview' : 'ready');
+slider.oninput = () => jumpTo(+slider.value, +slider.value ? 'preview' : 'ready', slider.max);
 $('#restart').onclick = () => {
   countUp = false;
   jumpTo(0, 'ready');
@@ -223,9 +226,14 @@ dial.onpointerdown = event => {
   dial.setPointerCapture(event.pointerId);
   dial.classList.add('dragging');
 };
-dial.onlostpointercapture = () => dial.classList.remove('dragging');
+dial.onlostpointercapture = event => {
+  if (event.isPrimary) dial.classList.remove('dragging');
+};
 dial.onpointermove = event => {
-  if (dial.hasPointerCapture(event.pointerId)) pointToHour(event);
+  // 触屏也会自动捕获从盘面开始的手势。只有从圆点开始的拖动能改计划。
+  if (event.isPrimary && dial.classList.contains('dragging') && dial.hasPointerCapture(event.pointerId)) {
+    pointToHour(event);
+  }
 };
 chooseHours(16);
 
