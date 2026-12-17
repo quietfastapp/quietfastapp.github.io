@@ -21,10 +21,13 @@ function syncLanguageLinks() {
 syncLanguageLinks();
 window.addEventListener('hashchange', syncLanguageLinks);
 
-// 中国大陆商店可能将跨区链接带到 Today。保留英文详情页，不请求定位或改变官网语言。
-if (english && /-CN(?:-|$)/i.test(navigator.language)) {
-  for (const link of all('a[href^="https://apps.apple.com/"]')) {
-    link.href = 'https://apps.apple.com/cn/app/quiet-fast/id6808470535?l=en-GB';
+// 移动端由 App Store 选择商店。大陆桌面网页可能落到 Today，仅为 CN 区域的桌面浏览器补全路径。
+if (/-CN(?:-|$)/i.test(navigator.language) && !/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)) {
+  for (const link of all('a[href^="https://apps.apple.com/app/"]')) {
+    const url = new URL(link.href);
+    url.pathname = '/cn' + url.pathname;
+    if (english) url.searchParams.set('l', 'en-GB');
+    link.href = url.href;
   }
 }
 

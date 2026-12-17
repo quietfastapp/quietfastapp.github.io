@@ -297,7 +297,7 @@ details p a { color: var(--ink); text-decoration: underline; text-underline-offs
 .footer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; border-top: 1px solid var(--line); padding-block: 26px }
 footer .brand img { height: 22px }
 .contact { font-size: 14px; color: #bfbfc1 }
-.legal { gap: 0 24px; flex-wrap: wrap; margin-left: auto; font-size: 14px }
+.legal { gap: 0 24px; flex-wrap: wrap; justify-content: space-between; margin-left: auto; font-size: 14px }
 
 /* 英文标签在窄列中分行，数字和 AM / PM 保留在同一行。 */
 html:lang(en) h1 { white-space: normal; line-height: 1.08; letter-spacing: -.052em }
@@ -344,6 +344,7 @@ html:lang(en) .timer-actions { flex-wrap: wrap }
   .navrow nav { gap: 12px; font-size: 14px }
   .navrow .download { padding-inline: 12px }
   .navrow .brand-name { font-size: 18px }
+  html:lang(en) .legal { width: 100% }
 }
 
 @media (hover: hover) {
@@ -461,7 +462,7 @@ html:lang(en) .timer-actions { flex-wrap: wrap }
   #daily .tabs { margin-top: 12px }
   summary { padding-block: 20px; font-size: 17px }
   details p { font-size: 15px }
-  .legal { width: 100% }
+  .legal { width: 100%; gap: 0 12px }
   footer .brand img { height: 21px }
   .final-mark { width: 56px }
 }
@@ -480,11 +481,15 @@ html:lang(en) .timer-actions { flex-wrap: wrap }
   .timeline label, #sample-time { font-size: 13px }
   .adjust { gap: 8px }
 }
+@media (max-width: 520px) {
+  /* 窄屏下五个英文入口按三项、两项排布，避免语言链接单独一行。 */
+  html:lang(en) .legal a { flex: 1 0 25% }
+}
 @media (max-width: 420px) {
   .navrow { gap: 8px }
   .navrow .brand-name { font-size: 18px }
   .navrow .download { padding-inline: 10px }
-  .legal { justify-content: space-between; gap: 0 6px; font-size: 13px }
+  .legal { gap: 0 6px; font-size: 13px }
   html:lang(en) .tabs { gap: 12px; justify-content: space-between }
   html:lang(en) .tabs button { font-size: 14px; line-height: 1.35 }
   html:lang(en) .hero .actions { gap: 16px }
